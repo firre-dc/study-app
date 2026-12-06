@@ -59,7 +59,16 @@ class DashboardScreen extends ConsumerWidget {
     final dataAsync = ref.watch(dashboardDataProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Dashboard')),
+      appBar: AppBar(
+        title: const Text('Dashboard'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.bar_chart),
+            tooltip: 'Hours per day',
+            onPressed: () => context.go('/dashboard/weekly-hours'),
+          ),
+        ],
+      ),
       body: dataAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Error: $e')),

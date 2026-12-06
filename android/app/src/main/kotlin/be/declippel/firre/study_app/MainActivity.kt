@@ -251,8 +251,15 @@ class MainActivity : FlutterActivity() {
                 }
                 "startSession" -> {
                     val sessionId = call.argument<String>("sessionId")!!
-                    val endTimeMillis = call.argument<Long>("endTimeMillis") ?: 0L
-                    val totalSeconds = call.argument<Int>("totalSeconds") ?: 0
+                    // StandardMessageCodec encodes small integers (such as the
+                    // 0 used by an open-ended stopwatch) as Integer, not Long,
+                    // so casting straight to Long would throw a
+                    // ClassCastException and silently leave the session
+                    // unarmed natively. Read them as Number instead.
+                    val endTimeMillis =
+                        (call.argument<Any>("endTimeMillis") as? Number)?.toLong() ?: 0L
+                    val totalSeconds =
+                        (call.argument<Any>("totalSeconds") as? Number)?.toInt() ?: 0
                     val whitelistJson = call.argument<String>("whitelist")!!
                     val stopwatch = call.argument<Boolean>("stopwatch") ?: false
 

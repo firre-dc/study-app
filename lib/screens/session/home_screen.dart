@@ -167,6 +167,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     icon: const Icon(Icons.insights),
                     label: const Text('View Dashboard'),
                   ),
+                  TextButton.icon(
+                    onPressed: () => context.go('/dashboard/weekly-hours'),
+                    icon: const Icon(Icons.bar_chart),
+                    label: const Text('View Hours per Day'),
+                  ),
                 ],
               ),
             ),
@@ -263,7 +268,7 @@ class _DurationPicker extends StatelessWidget {
   final int current;
   final ValueChanged<int> onChanged;
 
-  static const _presets = [10, 15, 25, 30, 45, 60, 90];
+  static const _presets = [15, 30, 45, 50, 60];
 
   @override
   Widget build(BuildContext context) {

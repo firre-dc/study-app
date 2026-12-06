@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:study_app/providers.dart';
 import 'package:study_app/screens/dashboard/dashboard_screen.dart';
 import 'package:study_app/screens/dashboard/session_detail_screen.dart';
+import 'package:study_app/screens/dashboard/weekly_hours_screen.dart';
 import 'package:study_app/screens/onboarding/onboarding_flow.dart';
 import 'package:study_app/screens/onboarding/permissions_screen.dart';
 import 'package:study_app/screens/onboarding/profile_screen.dart';
@@ -73,6 +74,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: 'dashboard',
             builder: (context, state) => const DashboardScreen(),
             routes: [
+              GoRoute(
+                path: 'weekly-hours',
+                builder: (context, state) => const WeeklyHoursScreen(),
+              ),
               GoRoute(
                 path: 'session/:sessionId',
                 builder: (context, state) => SessionDetailScreen(
